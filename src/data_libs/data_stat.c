@@ -1,6 +1,6 @@
 #include "data_stat.h"
 
-double max(double *data, int n) {
+double max(const double *data, int n) {
     double max_val = data[0];
 
     for (int i = 1; i < n; i++) {
@@ -12,7 +12,7 @@ double max(double *data, int n) {
     return max_val;
 }
 
-double min(double *data, int n) {
+double min(const double *data, int n) {
     double min_val = data[0];
 
     for (int i = 1; i < n; i++) {
@@ -24,26 +24,19 @@ double min(double *data, int n) {
     return min_val;
 }
 
-double mean(double *data, int n) {
-    double final_mean = 0;
+double scaled_mean(const double *data, int n, double divisor) {
+    double sum = 0.0;
     for (int i = 0; i < n; i++) {
-        final_mean += data[i];
+        sum += data[i] / divisor;
     }
-
-    final_mean = final_mean / n;
-
-    return final_mean;
+    return sum / n;
 }
 
-double variance(double *data, int n) {
-    double mid = mean(data, n);
-    double difference;
-    double all_sum = 0.0;
+double scaled_variance(const double *data, int n, double divisor, double center) {
+    double sum = 0.0;
     for (int i = 0; i < n; i++) {
-        difference = data[i] - mid;
-        difference *= difference;
-        all_sum = all_sum + difference;
+        double delta = data[i] / divisor - center;
+        sum += delta * delta;
     }
-
-    return all_sum / n;
+    return sum / n;
 }

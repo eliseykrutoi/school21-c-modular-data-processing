@@ -4,42 +4,14 @@
 #include "../data_libs/data_io.h"
 #include "data_process.h"
 
-int main() {
-    int error = 0;
-    double *data = NULL;
+int main(void) {
     int n;
-
-    if (scanf("%d", &n) != 1 || n <= 0) {
-        error = 1;
+    double *data = allocate_input(&n);
+    if (data && !input(data, n) && normalization(data, n)) {
+        output(data, n);
+    } else {
+        puts("ERROR");
     }
-
-    if (!error) {
-        data = (double *)malloc(n * sizeof(double));
-
-        if (data == NULL) {
-            error = 1;
-        }
-    }
-
-    if (!error) {
-        if (input(data, n)) {
-            error = 1;
-        }
-    }
-
-    if (!error) {
-        if (normalization(data, n)) {
-            output(data, n);
-        } else {
-            error = 1;
-        }
-    }
-
     free(data);
-
-    if (error) {
-        printf("ERROR");
-    }
-
     return 0;
 }

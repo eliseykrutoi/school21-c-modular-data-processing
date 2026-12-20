@@ -6,66 +6,28 @@
 #include "../data_module/data_process.h"
 #include "../yet_another_decision_module/decision.h"
 
-int main() {
-    int error = 0;
-    double *data = NULL;
+static int process(double *data, int n) {
+    puts("LOAD DATA...");
+    if (input(data, n)) return 0;
+
+    printf("RAW DATA:\n\t");
+    output(data, n);
+    if (!normalization(data, n)) return 0;
+
+    printf("\nNORMALIZED DATA:\n\t");
+    output(data, n);
+    sort(data, n);
+    printf("\nSORTED NORMALIZED DATA:\n\t");
+    output(data, n);
+    printf("\nFINAL DECISION:\n\t");
+    return make_decision(data, n);
+}
+
+int main(void) {
     int n;
-
-    if (scanf("%d", &n) != 1 || n <= 0) {
-        error = 1;
-    }
-
-    if (!error) {
-        data = (double *)malloc(n * sizeof(double));
-        if (data == NULL) {
-            error = 1;
-        }
-    }
-
-    if (!error) {
-        printf("LOAD DATA...\n");
-        if (input(data, n)) {
-            error = 1;
-        }
-    }
-
-    if (!error) {
-        printf("RAW DATA:\n\t");
-        output(data, n);
-        printf("\n");
-    }
-
-    if (!error) {
-        printf("\nNORMALIZED DATA:\n\t");
-        if (normalization(data, n)) {
-            output(data, n);
-            printf("\n");
-        } else {
-            error = 1;
-        }
-    }
-
-    if (!error) {
-        printf("\nSORTED NORMALIZED DATA:\n\t");
-        sort(data, n);
-        output(data, n);
-        printf("\n");
-    }
-
-    if (!error) {
-        printf("\nFINAL DECISION:\n\t");
-        if (make_decision(data, n)) {
-            printf("SUCCESS\n");
-        } else {
-            error = 1;
-        }
-    }
-
+    double *data = allocate_input(&n);
+    int accepted = data && process(data, n);
+    puts(accepted ? "SUCCESS" : "ERROR");
     free(data);
-
-    if (error) {
-        printf("ERROR\n");
-    }
-
     return 0;
 }
